@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Handle missing file extensions
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]+)$ $1.php [NC,L]
+
+# Default index file
+DirectoryIndex index.php
+
+# Error handling
+ErrorDocument 404 /Integrated%20Indoor%20Facility%20Reservation%20&%20MS/index.php
